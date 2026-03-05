@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arogya Mitra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-hue: 220;
+        --vibrant-blue-hue: 225;
+
+        /* Primary action color - more vibrant for a light theme */
+        --color-primary: hsl(var(--vibrant-blue-hue), 80%, 55%);
+        --color-primary-hover: hsl(var(--vibrant-blue-hue), 80%, 50%);
+        --color-primary-light: hsla(var(--vibrant-blue-hue), 80%, 55%, 0.1);
+
+        /* Text colors for light theme */
+        --color-text: hsl(var(--primary-hue), 25%, 20%);
+        --color-text-secondary: hsl(var(--primary-hue), 15%, 45%);
+        
+        /* Light backgrounds */
+        --color-bg: hsl(var(--primary-hue), 40%, 98%);
+        --color-bg-card: #ffffff;
+        --color-bg-hover: hsl(var(--primary-hue), 40%, 95%);
+        
+        /* Subtle borders */
+        --color-border: hsl(var(--primary-hue), 30%, 88%);
+        
+        /* Shadows adjusted for light theme */
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07);
+        --shadow-glow: 0 0 25px -5px hsl(var(--vibrant-blue-hue), 80%, 50%);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* --- ANIMATIONS --- */
+      @keyframes slide-in-up {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @keyframes scale-in {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes skeleton-loading {
+        0% { background-position: -200px 0; }
+        100% { background-position: calc(200px + 100%) 0; }
+      }
+
+      .animate-slide-in-up {
+        animation: slide-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      
+      .animate-stagger-children > * {
+        animation: slide-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation-fill-mode: both;
+      }
+      
+      .animate-button-press {
+        transition: transform 0.1s ease-out;
+      }
+      .animate-button-press:active {
+        transform: scale(0.96);
+      }
+      
+      .animate-skeleton {
+        background-color: hsl(var(--primary-hue), 20%, 92%);
+        background-image: linear-gradient(90deg, 
+            hsl(var(--primary-hue), 20%, 92%), 
+            hsl(var(--primary-hue), 20%, 96%), 
+            hsl(var(--primary-hue), 20%, 92%)
+        );
+        background-size: 200px 100%;
+        background-repeat: no-repeat;
+        animation: skeleton-loading 1.5s infinite linear;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.24.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
